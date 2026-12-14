@@ -147,4 +147,5 @@ for (let k = 0; k < top.length; k++) {
   out += buf.toString('latin1', tab[o + 1], tab[o + 1] + (tab[o + 2] >>> 20)) +
     ' ' + (tab[o + 2] & 1048575) + '\n';
 }
-fs.writeFileSync('/output/' + name.replace(/\.in$/, '') + '.out', out);
+const id = name.endsWith('.in') ? name.slice(0, -3) : name;
+fs.writeFileSync('/output/' + id + '.out', out);
